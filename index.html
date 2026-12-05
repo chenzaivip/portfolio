@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony Li - 全栈开发者</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-bracket">{'}'}</span>
+                <span class="logo-text">chenzaivip.com</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">关于</a></li>
+                <li style="display:none"><a href="#skills">技能</a></li>
+                <li style="display:none"><a href="#projects">项目</a></li>
+                <li style="display:none"><a href="#experience">经历</a></li>
+                <li><a href="#contact" class="nav-cta">联系我</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="status-dot"></span>
+                可接受新项目
+            </div>
+            <h1 class="hero-title">
+                你好，我是 <span class="gradient-text">Tony Li</span>
+            </h1>
+            <p class="hero-subtitle">
+                全栈开发者
+            </p>
+            <p class="hero-description">
+                5+ 年的 Web 开发经验，专注于构建优雅、高性能的应用程序。
+                热爱将复杂的问题转化为简洁的用户体验。
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    查看项目
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i>
+                    联系我
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="50">0</span>+
+                    <span class="stat-label">完成项目</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="5">0</span>+
+                    <span class="stat-label">年经验</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="window-header">
+                    <span class="window-btn btn-red"></span>
+                    <span class="window-btn btn-yellow"></span>
+                    <span class="window-btn btn-green"></span>
+                    <span class="window-title">developer.ts</span>
+                </div>
+                <div class="code-content">
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">developer</span> <span class="operator">=</span> <span class="punctuation">{</span></div>
+                    <div class="code-line"><span class="property">  name</span><span class="punctuation">:</span> <span class="string">'Tony Li'</span><span class="punctuation">,</span></div>
+                    <div class="code-line"><span class="property">  role</span><span class="punctuation">:</span> <span class="string">'Full-Stack Dev'</span><span class="punctuation">,</span></div>
+                    <div class="code-line"><span class="property">  location</span><span class="punctuation">:</span> <span class="string">'Shenyang, CN'</span><span class="punctuation">,</span></div>
+                    <div class="code-line"><span class="property">  stack</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">'React'</span><span class="punctuation">,</span> <span class="string">'Node.js'</span><span class="punctuation">,</span> <span class="string">'TypeScript'</span><span class="punctuation">]</span><span class="punctuation">,</span></div>
+                    <div class="code-line"><span class="property">  available</span><span class="punctuation">:</span> <span class="boolean">true</span></div>
+                    <div class="code-line"><span class="punctuation">}</span><span class="punctuation">;</span></div>
+                    <div class="code-line">&nbsp;</div>
+                    <div class="code-line"><span class="keyword">export default</span> <span class="variable">developer</span><span class="punctuation">;</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">01. 关于我</span>
+                <h2 class="section-title">用代码创造价值</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        我是一名充满热情的全栈开发者，拥有 5 年以上的 Web 应用开发经验。
+                        我专注于使用现代技术栈构建高性能、可扩展的应用程序。
+                    </p>
+                    <p>
+                        在过去的职业生涯中，我与多家创业公司和大型企业合作，
+                        帮助他们将想法转化为实际产品。我相信好的代码不仅仅是能运行，
+                        更应该是清晰、可维护、令人愉悦的。
+                    </p>
+                    <p>
+                        业余时间，我喜欢开源贡献、技术写作和探索新技术。
+                        目前正在深入研究 AI 辅助开发和边缘计算领域。
+                    </p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>创新思维</h3>
+                        <p>善于从用户角度思考，找到最优解决方案</p>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="fas fa-code"></i>
+                        <h3>代码质量</h3>
+                        <p>追求代码的简洁性、可读性和健壮性</p>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="fas fa-users"></i>
+                        <h3>团队协作</h3>
+                        <p>乐于分享知识，推动团队共同成长</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="skills" id="skills" style="display:none">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02. 技术栈</span>
+                <h2 class="section-title">我擅长的技术</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> 前端开发</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">React</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="95"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Vue.js</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">TypeScript</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="92"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Next.js</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="88"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-server"></i> 后端开发</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">Node.js</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="93"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Python</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">PostgreSQL</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="87"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">GraphQL</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="82"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-cloud"></i> DevOps & 工具</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">Docker</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">AWS</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">CI/CD</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="88"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Git</span>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="95"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目 -->
+    <section class="projects" id="projects" style="display:none">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03. 精选项目</span>
+                <h2 class="section-title">作品展示</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder gradient-1">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>DataViz Pro</h3>
+                        <p>企业级数据可视化平台，支持实时数据流和多维度分析</p>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>D3.js</span>
+                            <span>WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder gradient-2">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>TeamSync</h3>
+                        <p>团队协作工具，集成任务管理、即时通讯和文档协作</p>
+                        <div class="project-tags">
+                            <span>Vue 3</span>
+                            <span>Node.js</span>
+                            <span>Socket.IO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder gradient-3">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>AI Assistant</h3>
+                        <p>基于 LLM 的智能助手，支持多轮对话和知识检索</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>FastAPI</span>
+                            <span>Vector DB</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder gradient-4">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>ShopFlow</h3>
+                        <p>现代化电商平台，支持多商户和个性化推荐</p>
+                        <div class="project-tags">
+                            <span>Next.js</span>
+                            <span>PostgreSQL</span>
+                            <span>Redis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder gradient-5">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>FitTrack</h3>
+                        <p>健身追踪应用，帮助用户记录和分析运动数据</p>
+                        <div class="project-tags">
+                            <span>React Native</span>
+                            <span>Firebase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-placeholder gradient-6">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>CodeSnippets</h3>
+                        <p>代码片段管理工具，支持语法高亮和快速搜索</p>
+                        <div class="project-tags">
+                            <span>Svelte</span>
+                            <span>TypeScript</span>
+                            <span>IndexedDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经历 -->
+    <section class="experience" id="experience" style="display:none">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">04. 工作经历</span>
+                <h2 class="section-title">我的职业旅程</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 - 至今</span>
+                        <h3>高级全栈工程师</h3>
+                        <h4>TechFlow Inc.</h4>
+                        <p>负责核心产品架构设计和技术选型，带领 6 人前端团队，推动微前端架构落地，将页面加载速度提升 40%。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2021 - 2023</span>
+                        <h3>全栈工程师</h3>
+                        <h4>StartupHub</h4>
+                        <p>从 0 到 1 构建 SaaS 产品，独立完成前后端开发，上线 6 个月内获得 1000+ 付费用户。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2020 - 2021</span>
+                        <h3>前端开发工程师</h3>
+                        <h4>WebAgency Studio</h4>
+                        <p>参与多个企业官网和营销活动页面开发，积累了丰富的动效设计和性能优化经验。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">05. 联系方式</span>
+                <h2 class="section-title">让我们一起创造</h2>
+            </div>
+            <div class="contact-content">
+                <p class="contact-intro">
+                    无论是项目合作、技术交流，还是随便聊聊，我都很乐意收到你的消息。
+                </p>
+                <div class="contact-methods">
+                    <a href="mailto:lichen.dell@gmail.com" class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <span>lichen.dell@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
