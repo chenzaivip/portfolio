@@ -44,9 +44,52 @@ header,footer{z-index:3}
 .art{width:100%;aspect-ratio:1;background-size:200% 200%;justify-self:center;max-width:36em}
 .hero{width:110%;max-width:none;aspect-ratio:1.25;position:relative;justify-self:end}
 .hero img{width:100%;display:block}
-.page>*{animation:enter .52s cubic-bezier(.16,.85,.3,1) both}
-.page>*:nth-child(2){animation-delay:.07s}
-@keyframes enter{from{opacity:0;transform:translateY(19px)}to{opacity:1;transform:translateY(0)}}
+/* The reading order follows the copy. Navigation never waits for a transition. */
+#stage{--shift:14px;--ease:cubic-bezier(.18,.8,.25,1)}
+#stage.backwards{--shift:-14px}
+.phrase{display:block}
+.counter{display:inline-block;position:relative;font-variant-numeric:tabular-nums;white-space:nowrap}
+.final-value{opacity:0}
+.slot{position:absolute;inset:0 -.08em;overflow:hidden;pointer-events:none;text-align:center;
+ -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 89%,transparent);
+ mask-image:linear-gradient(transparent,#000 12%,#000 89%,transparent)}
+.slot span{display:block;height:100%}
+.slot [data-figure]:before{content:attr(data-figure)}
+@media (prefers-reduced-motion:no-preference){
+ .phrase,.arrive,.mobi{animation:read-in .46s var(--ease) backwards}
+ .mobi{animation-delay:.52s}
+ .year i,.kicker{animation:sticker .46s var(--ease) backwards}
+ .year i:nth-child(2){animation-delay:.06s}
+ .year i:nth-child(3){animation-delay:.12s}
+ .year i:nth-child(4){animation-delay:.18s}
+ .underline{animation:draw-line .54s .44s var(--ease) backwards}
+ .rays{animation:sticker .38s .46s var(--ease) backwards}
+ .hero,.art{transform-origin:50% 76%;animation:unpack .68s .12s var(--ease) backwards,sway 3.9s .8s ease-in-out}
+ .birthday .art{transform-origin:50% 90%;--tilt:2.2deg}
+ .friends .art{--tilt:-1.6deg}
+ .bill{transform-origin:50% 0;animation:receipt .83s .18s var(--ease) backwards}
+ .bill .row,.bill .barcode,.bill .stamp{animation:read-in .35s var(--ease) backwards}
+ .bill .row:nth-child(2){animation-delay:.32s}
+ .bill .row:nth-child(3){animation-delay:.45s}
+ .bill .row:nth-child(4){animation-delay:.58s}
+ .bill .total{animation-delay:1.14s}
+ .bill .barcode,.bill .stamp{animation-delay:1.24s}
+ #poster{animation:postcard .75s .18s var(--ease) backwards}
+ #steps .on:after{transform-origin:left;animation:draw-line .48s var(--ease) backwards}
+ .tabs button{transition:background-color .22s,color .22s}
+}
+@keyframes read-in{from{opacity:0;transform:translate3d(0,13px,0)}}
+@keyframes sticker{from{opacity:0;transform:translateY(-10px) rotate(-11deg) scale(.8)}62%{transform:rotate(3deg) scale(1.05)}}
+@keyframes draw-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes unpack{from{opacity:0;transform:translate(var(--shift),18px) scale(.935) rotate(-2deg)}}
+@keyframes sway{
+ 0%,100%{transform:translate(0,0) rotate(0)}
+ 22%{transform:translate(3px,-4px) rotate(var(--tilt,1.45deg))}
+ 55%{transform:translate(-3px,-1px) rotate(calc(-.85 * var(--tilt,1.45deg)))}
+ 82%{transform:translate(1px,-2px) rotate(.45deg)}
+}
+@keyframes receipt{from{opacity:0;transform:translateY(-10px) rotate(-2deg);clip-path:inset(-10% -25% 100%)}to{opacity:1;transform:none;clip-path:inset(-10% -25% -25%)}}
+@keyframes postcard{from{opacity:0;transform:translate(var(--shift),21px) rotate(4deg) scale(.92)}65%{transform:rotate(-1deg) scale(1.008)}}
 .year{display:flex;gap:.14em;font-size:2.45em;align-items:center;margin:0 0 .54em .1em}
 .year i{font:bold 1em/1.08 Georgia,serif;padding:0 .13em;box-shadow:1px 2px 2px #5c471533;transform:rotate(-8deg);background:#ffce5d;color:#181f20}
 .year i:nth-child(2){transform:rotate(5deg);background:#242623;color:white;font-style:italic}
@@ -130,7 +173,7 @@ h1{font-size:13.1em;margin:auto;line-height:1.12}
 .impact h2{font-size:7.9em}
 .tabs{font-size:3.7em;justify-content:center}
 #estimate{font-size:4.25em;min-height:5em;max-width:19em;margin:auto}
-.sharepage{gap:3em}.sharepage h2{font-size:6.1em;margin:0}.sharepage h2 br,.sharepage .kicker{display:none}
+.sharepage{gap:3em}.sharepage h2{font-size:6.1em;margin:0}.sharepage h2 .phrase{display:inline-block}.sharepage h2 br,.sharepage .kicker{display:none}
 #poster{width:auto;height:103em;max-width:79vw;max-height:51dvh;order:1}
 .sharepage .copy{display:contents}.sharepage h2{order:0}.sharepage .toggle{order:2;margin:0;font-size:4em}.sharepage .actions{order:3;margin:0}.sharepage .link{order:4;margin:0;font-size:3.7em}
 }
@@ -171,6 +214,8 @@ const names=['封面','月捐历程','年度明细','生日捐','影响力估算
 let data=defaults,custom=false,page=0,project=0,showMoney=false,monthly,months,sum,days,posterURL='';
 const icon=id=>`<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
 const money=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const counter=(n,label=money(n))=>`<span class="counter" data-value="${n}">${label}</span>`;
 const fmt=n=>String(n).padStart(2,'0');
 function calculate(){
  const from=Math.max(1,(+data.joined.slice(0,4)-2026)*12+(+data.joined.slice(5,7)));
@@ -199,28 +244,88 @@ function content(){
  const [yr,m,d]=data.joined.split('-').map(Number);
  switch(page){
  case 0:return coverPage();
- case 1:return `${head('月捐历程')}<h2>我们一起走过了<br><em class="big">${money(days)}</em> 天</h2>
- <p>${yr} 年 ${m} 月 ${d} 日，你加入了 1% 月捐。<br>${count()?'今年，你有 <b>'+count()+' 个月</b> 参与了月捐。':'今年还没有月捐记录。'}<br>${data.changes.length?'你在 '+data.changes.map(c=>c[0]+' 月').join('、')+' 调整了月捐金额。':count()?'这一年，月捐金额保持不变。':''}</p>
+ case 1:return `${head('月捐历程')}<h2>我们一起走过了<br><em class="big">${counter(days)}</em> 天</h2>
+ <p>${yr} 年 ${m} 月 ${d} 日，你加入了 1% 月捐。<br>${count()?'今年，你有 <b>'+counter(count())+' 个月</b> 参与了月捐。':'今年还没有月捐记录。'}<br>${data.changes.length?'你在 '+data.changes.map(c=>c[0]+' 月').join('、')+' 调整了月捐金额。':count()?'这一年，月捐金额保持不变。':''}</p>
  ${action('timeline','查看每月记录')}</div>${art('0 0','闹钟和记录时光的手账')}`;
- case 2:return `${head('年度明细')}<h2>2026 年<br>你一共捐出了<br><em class="big" style="font-size:${Math.min(1.4,9/(money(sum).length+1))}em">¥${money(sum)}</em></h2><p>${sum?'这一年的心意，都在这张小票里。':'这一年，暂时没有捐赠记录。'}</p>${action('timeline','查看月捐明细')}</div>
+ case 2:return `${head('年度明细')}<h2>2026 年<br>你一共捐出了<br><em class="big" style="font-size:${Math.min(1.4,9/(money(sum).length+1))}em">¥${counter(sum)}</em></h2><p>${sum?'这一年的心意，都在这张小票里。':'这一年，暂时没有捐赠记录。'}</p>${action('timeline','查看月捐明细')}</div>
  <div class="bill"><h3>我的 1% 年度账单</h3>${[['1% 月捐',monthly],['生日捐',data.birthday],['一起捐（本人）',data.together],['合计',sum]].map(([key,v],i)=>`<div class="row ${i===3?'total':''}"><span>${key}</span><b>¥${money(v)}</b></div>`).join('')}<div class="barcode"></div><div class="stamp">2026.01 — 12</div></div>`;
- case 3:return `${head('生日捐')}${data.birthday?`<h2>生日这天，<br>你也送出了礼物</h2><p>你把 <em class="big">${money(data.birthday)}</em> 元生日捐，<br>送给了从未见过面的人。</p><div class="small">生日快乐，也让世界快乐！</div>`:'<h2>下一个生日，<br>你想许什么愿？</h2><p>今年你没有参加生日捐。<br>明年，也可以把生日愿望分享给朋友，<br>邀请大家一起为你关心的事出一份力。</p>'}</div>${art('100% 0','草莓生日蛋糕和红色气球')}`;
- case 4:return `${head('影响力估算')}<h2>如果把 <em>${money(sum)} 元</em><br>用在一件事上……</h2>
+ case 3:return `${head('生日捐')}${data.birthday?`<h2>生日这天，<br>你也送出了礼物</h2><p>你把 <em class="big">${counter(data.birthday)}</em> 元生日捐，<br>送给了从未见过面的人。</p><div class="small">生日快乐，也让世界快乐！</div>`:'<h2>下一个生日，<br>你想许什么愿？</h2><p>今年你没有参加生日捐。<br>明年，也可以把生日愿望分享给朋友，<br>邀请大家一起为你关心的事出一份力。</p>'}</div>${art('100% 0','草莓生日蛋糕和红色气球')}`;
+ case 4:return `${head('影响力估算')}<h2>如果把 <em>${counter(sum)} 元</em><br>用在一件事上……</h2>
  <div class="tabs">${['儿童健康','妇女援助','性教育'].map((x,i)=>`<button data-project="${i}">${x}</button>`).join('')}</div>
  <div id="estimate" aria-live="polite"></div><div class="small">每项按全年总额单独估算，不可相加。<br>实际资助情况以项目报告为准。</div>${action('method','怎么算的？')}</div>${art('0 100%','翻开的书本、彩虹和学校')}`;
- case 5:return `${head('一起同行')}${data.friends?`<h2>你的 1%，<br>有了新的回声</h2><p>这一年，有 <em class="big">${data.friends}</em> 位朋友<br>通过你的邀请加入了 1% 计划。</p>`:'<h2>你的 1%，<br>也可以是话题的开始</h2><p>今年还没有朋友通过你的邀请加入。<br>下次聊天时，聊聊你为什么开始月捐吧。</p>'}
- <div class="small">${data.together?'你还通过「一起捐」捐出了 '+money(data.together)+' 元。<br>':''}如果我的 1%，能唤醒另一个人的 1% 呢？</div>${action('next','去生成年度海报')}</div>${art('100% 100%','三个朋友一起眺望远山')}`;
+ case 5:return `${head('一起同行')}${data.friends?`<h2>你的 1%，<br>有了新的回声</h2><p>这一年，有 <em class="big">${counter(data.friends,String(data.friends))}</em> 位朋友<br>通过你的邀请加入了 1% 计划。</p>`:'<h2>你的 1%，<br>也可以是话题的开始</h2><p>今年还没有朋友通过你的邀请加入。<br>下次聊天时，聊聊你为什么开始月捐吧。</p>'}
+ <div class="small">${data.together?'你还通过「一起捐」捐出了 '+counter(data.together)+' 元。<br>':''}如果我的 1%，能唤醒另一个人的 1% 呢？</div>${action('next','去生成年度海报')}</div>${art('100% 100%','三个朋友一起眺望远山')}`;
  case 6:return `${head('年度海报')}<h2>我的 2026，<br>有 1% 属于世界</h2><label class="toggle"><input type="checkbox" id="visible" ${showMoney?'checked':''}>海报上显示捐赠金额</label>
  <div class="actions" style="justify-content:flex-start"><button class="primary" data-task="save">保存分享海报 ${icon('download')}</button></div>
  ${action('about','了解 1% 计划')}</div><img id="poster" tabindex="0" role="button" data-task="save" alt="预览我的 2026 年度海报">`;
  }}
-function estimate(){
+// Keep the real value in the document and roll an aria-hidden copy over it.
+// The final value reserves the width, including thousands separators and cents.
+function roll(el,delay){
+ const target=Number(el.dataset.value);
+ if(!target||motion.matches||!el.animate)return;
+ const label=el.textContent, precision=label.split('.')[1]?.length||0;
+ const scale=10**precision,units=Math.round(target*scale);
+ const steps=Math.min(10,units);
+ const value=document.createElement('span'),slot=document.createElement('span'),strip=document.createElement('span');
+ value.textContent=label;value.className='final-value';
+ slot.className='slot';slot.setAttribute('aria-hidden','true');
+ const keys=[];
+ for(let i=0;i<=steps;i++){
+   const n=Math.round(units*i/steps)/scale;
+   const frame=document.createElement('span');
+   frame.dataset.figure=i===steps?label:label.includes(',')?money(n):String(n);
+   strip.append(frame);
+   // Short rests between ticks, easing into the last two numbers.
+   const offset=Math.pow(i/steps,1.4),transform='translateY(-'+100*i+'%)';
+   keys.push({offset,transform});
+   if(i<steps)keys.push({offset:offset+(.32+.32*i/steps)*(Math.pow((i+1)/steps,1.4)-offset),transform});
+ }
+ slot.append(strip);el.replaceChildren(value,slot);
+ const anim=strip.animate(keys,{delay,duration:Math.min(1000,365+steps*62),fill:'both'});
+ anim.onfinish=anim.oncancel=()=>{slot.remove();value.className=''};
+}
+// Animate logical lines without splitting Chinese characters, emphasis or dates.
+function revealLines(block,delay){
+ const nodes=Array.from(block.childNodes);
+ let line;
+ for(const node of nodes){
+   if(node.nodeName==='BR'){node.remove();line=null;continue}
+   if(node.nodeType===1&&node.matches('.underline'))continue;
+   if(!line){
+     line=document.createElement('span');line.className='phrase';
+     line.style.animationDelay=delay+'ms';block.insertBefore(line,node);
+     delay+=115;
+   }
+   line.append(node);
+ }
+ block.querySelectorAll('.counter').forEach(el=>roll(el,parseFloat(el.closest('.phrase').style.animationDelay)+100));
+ return delay;
+}
+function enterPage(){
+ if(motion.matches)return;
+ const section=$('stage').firstElementChild;
+ let delay=page===0?155:85;
+ for(const block of section.querySelectorAll('.copy > :is(h1,h2,p,.small,.tabs,#estimate,.toggle,.actions,.link,.desk)')){
+   if(block.id==='estimate'){revealLines(block,delay);delay+=195}
+   else if(block.matches('h1,h2,p,.small'))delay=revealLines(block,delay);
+   else{
+     block.classList.add('arrive');block.style.animationDelay=delay+'ms';delay+=95;
+   }
+ }
+}
+motion.addEventListener?.('change',e=>{
+ if(e.matches)$('stage').getAnimations?.({subtree:true}).forEach(a=>a.cancel());
+});
+function estimate(switching=false){
  document.querySelectorAll('[data-project]').forEach((el,i)=>{el.classList.toggle('chosen',project===i);el.setAttribute('aria-pressed',i===project)});
- const n=sum/2400*[2,1.6,8.6][project],v=`<strong>${n>0&&n<.01?'&lt;0.01':money(n)}</strong>`;
+ const n=sum/2400*[2,1.6,8.6][project],v=`<strong>${n>0&&n<.01?'&lt;0.01':counter(n)}</strong>`;
  $('estimate').innerHTML=sum?[`约可帮助发现 ${v} 例<br>尚未确诊的乡村儿童先心病。`,`约可为 ${v} 名遭受家暴的妇女及其孩子提供基本的衣食保障。`,`约可支持 ${v} 名小学生<br>上完 28 节性教育课。`][project]:'暂无可用于估算的捐赠金额。';
+ if(switching&&!motion.matches)revealLines($('estimate'),0);
 }
 function go(p,refresh=false){
  if(p<0||p>=names.length||(!refresh&&p===page))return;
+ $('stage').classList.toggle('backwards',p<page);
  page=p;
  $('stage').innerHTML=`<section aria-label="${names[p]}" class="page ${['cover','timeline','detail','birthday','impact','friends','sharepage'][p]}">${content()}</section>`;
  const pic=document.querySelector('.art');if(pic)pic.style.backgroundImage='url("'+$('inside').src+'")';
@@ -229,6 +334,7 @@ function go(p,refresh=false){
  $('steps').innerHTML=names.map((x,i)=>`<button title="${x}" class="${i===p?'on':''}" data-go="${i}" aria-current="${i===p?'step':'false'}" aria-label="${x}"></button>`).join('');
  if(p===4)estimate();
  if(p===6){$('visible').onchange=e=>{showMoney=e.target.checked;drawPoster()};drawPoster()}
+ enterPage();
 }
 const sheet=$('sheet');
 function modal(title,html){
@@ -248,7 +354,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-go],[data-task],[data-project]');if(!t)return;
  if(t.dataset.go!==undefined){sheet.close();go(+t.dataset.go)}
  else if(t.dataset.task)tasks[t.dataset.task]();
- else{project=+t.dataset.project;estimate()}
+ else if(project!==+t.dataset.project){project=+t.dataset.project;estimate(true)}
 });
 $('home').onclick=()=>go(0);$('prev').onclick=()=>go(page-1);$('next').onclick=tasks.next;
 document.addEventListener('keydown',e=>{
